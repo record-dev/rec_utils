@@ -57,27 +57,101 @@ function OX_INVENTORY:removeItem(inv, item, amount, metaData, slot)
 end
 
 function OX_INVENTORY:canCarryItem(inv, item)
+
+    -- a bare name counts as one, a single { name, amount } entry is wrapped
     local items = (function ()
         if type(item) == "string" then
+            return { { name = item, amount = 1, }, }
+        elseif type(item) == "table" and item.name ~= nil then
             return { item, }
         elseif type(item) == "table" then
             return item
         end
+        return {}
     end)()
 
     local totalWeight = 0 --[[@as number]]
-    for _, item in ipairs(items) do
-        local itemData = self:items(item.name)
+    for _, entry in ipairs(items) do
+        local itemData = self:items(entry.name)
         if itemData == nil then
-            goto next
+            goto continue
         end
 
-        totalWeight = totalWeight + ( itemData.weight * item.amount )
+        totalWeight = totalWeight + ( itemData.weight * (entry.amount or 1) )
 
-        ::next::
+        ::continue::
     end
 
-    return ox_inventory:CanCarryItem(inv, totalWeight)
+    -- CanCarryWeight answers nil for an unknown inventory
+    local canHold = ox_inventory:CanCarryWeight(inv, totalWeight)
+    return canHold == true
+end
+
+---[[
+---     Item in one slot, nil when the slot is empty or the item has expired
+---]]
+function OX_INVENTORY:getSlot(inv, slot)
+    local invItem = ox_inventory:GetSlot(inv, slot)
+    if invItem == nil then
+        return nil
+    end
+
+    return {
+        name = invItem.name,
+        count = invItem.count,
+        slot = invItem.slot,
+        metadata = invItem.metadata,
+        weight = invItem.weight,
+    }
+end
+
+function OX_INVENTORY:setMetadata(inv, slot, metadata)
+    if type(metadata) ~= "table" then
+        return false
+    end
+
+    if ox_inventory:GetSlot(inv, slot) == nil then
+        return false
+    end
+
+    ox_inventory:SetMetadata(inv, slot, metadata)
+    return true
+end
+
+function OX_INVENTORY:getDurability(inv, slot)
+    local invItem = ox_inventory:GetSlot(inv, slot)
+    if invItem == nil then
+        return nil
+    end
+
+    local durability = invItem.metadata?.durability
+    if type(durability) ~= "number" then
+        return nil
+    end
+
+    return durability
+end
+
+function OX_INVENTORY:setDurability(inv, slot, durability)
+    if type(durability) ~= "number" then
+        return false
+    end
+
+    if ox_inventory:GetSlot(inv, slot) == nil then
+        return false
+    end
+
+    ox_inventory:SetDurability(inv, slot, math.max(0, math.min(100, durability)))
+    return true
+end
+
+function OX_INVENTORY:capabilities()
+    return {
+        metadata = true,
+        slotWrite = true,
+        stashItems = true,
+        metadataStacks = true,
+    }
 end
 
 function OX_INVENTORY:registerStash(id, label, slots, maxWeight, owner, groups, coords)

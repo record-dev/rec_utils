@@ -69,6 +69,31 @@ function CUSTOM_INVENTORY:canCarryItem(inv, item)
     return true
 end
 
+function CUSTOM_INVENTORY:getSlot(inv, slot)
+    return nil
+end
+
+function CUSTOM_INVENTORY:setMetadata(inv, slot, metadata)
+    return false
+end
+
+function CUSTOM_INVENTORY:getDurability(inv, slot)
+    return nil
+end
+
+function CUSTOM_INVENTORY:setDurability(inv, slot, durability)
+    return false
+end
+
+function CUSTOM_INVENTORY:capabilities()
+    return {
+        metadata = false,
+        slotWrite = false,
+        stashItems = false,
+        metadataStacks = false,
+    }
+end
+
 function CUSTOM_INVENTORY:registerStash(id, label, slots, maxWeight, owner, groups, coords)
 
     

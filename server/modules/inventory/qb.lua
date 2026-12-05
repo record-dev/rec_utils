@@ -397,6 +397,129 @@ function QB_INVENTORY:canCarryItem(inv, item)
     return true
 end
 
+---[[
+---     Raw item of one slot, the table is the live one qb-inventory holds
+---]]
+---@param inv integer|string
+---@param slot integer
+---@return table|nil invItem
+---@return table|nil items
+---@return boolean isPlayer
+local function findSlot(inv, slot)
+
+    local items, isPlayer = resolveItems(inv)
+    if type(items) ~= "table" or type(slot) ~= "number" then
+        return nil, nil, isPlayer
+    end
+
+    local invItem = items[slot]
+    if type(invItem) == "table" and invItem.name ~= nil then
+        return invItem, items, isPlayer
+    end
+
+    for _, other in pairs(items) do
+        if type(other) == "table" and other.name ~= nil and tonumber(other.slot) == slot then
+            return other, items, isPlayer
+        end
+    end
+
+    return nil, items, isPlayer
+end
+
+---[[
+---     Writes the changed slot back, only a player can be (through the framework, so it is saved and synced)
+---     A stash is not: qb-inventory has no export that saves one, it writes its table out on its own events.
+---]]
+---@param inv integer|string
+---@param items table
+---@param isPlayer boolean
+---@return boolean
+local function commit(inv, items, isPlayer)
+    if isPlayer == false then
+        return false
+    end
+
+    local player = exports["qb-core"]:GetPlayer(inv)
+    if player == nil then
+        return false
+    end
+
+    player.Functions.SetInventory(items, true)
+    return true
+end
+
+function QB_INVENTORY:getSlot(inv, slot)
+    local invItem = findSlot(inv, slot)
+    if invItem == nil then
+        return nil
+    end
+
+    local amount = tonumber(invItem.amount) or 0
+    return {
+        name = invItem.name,
+        count = amount,
+        slot = tonumber(invItem.slot) or slot,
+        metadata = type(invItem.info) == "table" and invItem.info or {},
+        weight = (tonumber(invItem.weight) or 0) * amount,
+    }
+end
+
+function QB_INVENTORY:setMetadata(inv, slot, metadata)
+    if type(metadata) ~= "table" then
+        return false
+    end
+
+    local invItem, items, isPlayer = findSlot(inv, slot)
+    if invItem == nil or items == nil or isPlayer == false then
+        return false
+    end
+
+    invItem.info = metadata
+    return commit(inv, items, isPlayer)
+end
+
+-- qb-inventory has no durability, quality in the info stands in for it
+function QB_INVENTORY:getDurability(inv, slot)
+    local invItem = findSlot(inv, slot)
+    if invItem == nil then
+        return nil
+    end
+
+    local quality = invItem.info?.quality
+    if type(quality) ~= "number" then
+        return 100
+    end
+
+    return quality
+end
+
+function QB_INVENTORY:setDurability(inv, slot, durability)
+    if type(durability) ~= "number" then
+        return false
+    end
+
+    local invItem, items, isPlayer = findSlot(inv, slot)
+    if invItem == nil or items == nil or isPlayer == false then
+        return false
+    end
+
+    if type(invItem.info) ~= "table" then
+        invItem.info = {}
+    end
+
+    invItem.info.quality = math.max(0, math.min(100, durability))
+    return commit(inv, items, isPlayer)
+end
+
+function QB_INVENTORY:capabilities()
+    return {
+        metadata = true,
+        slotWrite = true,
+        stashItems = false,
+        metadataStacks = false,
+    }
+end
+
 function QB_INVENTORY:registerStash(id, label, slots, maxWeight, owner, groups, coords)
     qb_inventory:CreateInventory(tostring(id), {
         label = label,

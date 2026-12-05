@@ -9,6 +9,7 @@
 ---@field items fun(self: REC_Utils.Client.Modules.Inventory, name?: string): REC_Utils.Client.Modules.Inventory.Items.Return|nil
 ---@field getItemCount fun(self: REC_Utils.Client.Modules.Inventory, item: string, ): integer
 ---@field setIsBusy fun(self: REC_Utils.Client.Modules.Inventory, isBusy: boolean, ): boolean
+---@field displayMetadata fun(self: REC_Utils.Client.Modules.Inventory, labels: table<string, string>|table<string, string>[], ): boolean ox_inventory only, labels the metadata keys in the item tooltip, false elsewhere
 
 ---@class REC_Utils.Client.Modules.Inventory.Items.Return
 ---@field name string
@@ -158,6 +159,11 @@
 ---@field imageSource fun(self: REC_Utils.Server.Modules.Inventory): REC_Utils.Server.Modules.Inventory.ImageSource|nil
 ---@field itemImages fun(self: REC_Utils.Server.Modules.Inventory): table<string, string>
 ---@field onUsedItem fun(self: REC_Utils.Server.Modules.Inventory, item: string, onUsedItem: REC_Utils.Server.Modules.Inventory.OnUsedItem, ): boolean
+---@field getSlot fun(self: REC_Utils.Server.Modules.Inventory, inv: integer|string, slot: integer, ): REC_Utils.Server.Modules.Inventory.GetSlot.Return|nil
+---@field setMetadata fun(self: REC_Utils.Server.Modules.Inventory, inv: integer|string, slot: integer, metadata: table, ): boolean replaces the whole metadata of the slot
+---@field getDurability fun(self: REC_Utils.Server.Modules.Inventory, inv: integer|string, slot: integer, ): number|nil 0 to 100, qb reads info.quality
+---@field setDurability fun(self: REC_Utils.Server.Modules.Inventory, inv: integer|string, slot: integer, durability: number, ): boolean
+---@field capabilities fun(self: REC_Utils.Server.Modules.Inventory, ): REC_Utils.Server.Modules.Inventory.Capabilities
 
 ---[[
 ---     One item use, normalized across inventories
@@ -221,6 +227,19 @@
 ---@field count integer
 ---@field weight number
 ---@field stack boolean
+
+---@class REC_Utils.Server.Modules.Inventory.GetSlot.Return
+---@field name string
+---@field count integer
+---@field slot integer
+---@field metadata table
+---@field weight number
+
+---@class REC_Utils.Server.Modules.Inventory.Capabilities
+---@field metadata boolean getSlot / setMetadata work
+---@field slotWrite boolean setMetadata / setDurability write back to the slot
+---@field stashItems boolean items of a stash can be read and written by slot
+---@field metadataStacks boolean items with different metadata stack separately
 
 ---@class REC_Utils.Server.Modules.Inventory.CanCarryItem.Args.Item
 ---@field name string

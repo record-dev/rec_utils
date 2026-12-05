@@ -31,4 +31,8 @@ function CUSTOM_INVENTORY:setIsBusy(isBusy)
     return false
 end
 
+function CUSTOM_INVENTORY:displayMetadata(labels)
+    return false
+end
+
 return CUSTOM_INVENTORY

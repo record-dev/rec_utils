@@ -69,4 +69,8 @@ function QB_INVENTORY:setIsBusy(isBusy)
     return true
 end
 
+function QB_INVENTORY:displayMetadata(labels)
+    return false
+end
+
 return QB_INVENTORY

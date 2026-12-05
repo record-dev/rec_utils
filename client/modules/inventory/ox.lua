@@ -35,4 +35,13 @@ function OX_INVENTORY:setIsBusy(isBusy)
     return true
 end
 
+function OX_INVENTORY:displayMetadata(labels)
+    if type(labels) ~= "table" then
+        return false
+    end
+
+    ox_inventory:displayMetadata(labels)
+    return true
+end
+
 return OX_INVENTORY
