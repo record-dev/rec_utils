@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local clothing = apiShCfg.clothing
 
@@ -11,10 +11,10 @@ if clothing ~= clothingTypes.rcore then
     return
 end
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
----@type REC_Utils.Client.Modules.Clothing
+---@type RecUtils.Client.Modules.Clothing
 ---@diagnostic disable-next-line: missing-fields
 local RCORE_CLOTHING = {}
 

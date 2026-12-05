@@ -1,5 +1,5 @@
 
----@type REC_Utils.Locales
+---@type RecUtils.Locales
 return {
 
     

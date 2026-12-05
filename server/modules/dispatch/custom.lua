@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local dispatch = apiShCfg.dispatch
 
@@ -11,7 +11,7 @@ if dispatch ~= dispatchTypes.custom then
     return
 end
 
----@type REC_Utils.Server.Modules.Dispatch
+---@type RecUtils.Server.Modules.Dispatch
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_DISPATCH = {}
 

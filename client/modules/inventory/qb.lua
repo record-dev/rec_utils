@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 local inventory = apiShCfg.inventory
@@ -13,7 +13,7 @@ if inventory ~= invTypes.qb then
     return
 end
 
----@type REC_Utils.Client.Modules.Inventory
+---@type RecUtils.Client.Modules.Inventory
 ---@diagnostic disable-next-line: missing-fields
 local QB_INVENTORY = {}
 

@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local target = apiShCfg.target
 
@@ -11,7 +11,7 @@ if target ~= medicalTypes.custom then
     return
 end
 
----@type REC_Utils.Client.Modules.Target
+---@type RecUtils.Client.Modules.Target
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_TARGET = {}
 

@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local garage = apiShCfg.garage
 
@@ -11,11 +11,11 @@ if garage ~= garageTypes.qbx then
     return
 end
 
----@type REC_Utils.Shared.Enum
-local shEnums = require "@REC_Utils.shared.sh_enum"
+---@type RecUtils.Shared.Enum
+local shEnums = require "@rec_utils.shared.sh_enum"
 local vehicleStates = shEnums.garageVehicleStates
 
----@type REC_Utils.Server.Modules.Garage
+---@type RecUtils.Server.Modules.Garage
 ---@diagnostic disable-next-line: missing-fields
 local QBX_GARAGE = {}
 
@@ -37,7 +37,7 @@ local qbxToState = {
 }
 
 ---@param playerVehicle table qbx_vehicles PlayerVehicle
----@return REC_Utils.Server.Modules.Garage.Vehicle
+---@return RecUtils.Server.Modules.Garage.Vehicle
 local function toVehicle(playerVehicle)
     local props = playerVehicle.props or {}
 
@@ -76,7 +76,7 @@ end
 
 function QBX_GARAGE:getGarages()
 
-    ---@type table<string, REC_Utils.Server.Modules.Garage.GarageInfo>
+    ---@type table<string, RecUtils.Server.Modules.Garage.GarageInfo>
     local garages = {}
 
     for key, config in pairs(qbx_garages:GetGarages() or {}) do
@@ -113,7 +113,7 @@ function QBX_GARAGE:getVehicles(citizenId, filter)
         end
     end
 
-    ---@type REC_Utils.Server.Modules.Garage.Vehicle[]
+    ---@type RecUtils.Server.Modules.Garage.Vehicle[]
     local vehicles = {}
 
     for _, playerVehicle in ipairs(qbx_vehicles:GetPlayerVehicles({

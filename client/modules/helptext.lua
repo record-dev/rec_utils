@@ -1,5 +1,5 @@
 
----@class REC_Utils.Client.Modules.HelpText
+---@class RecUtils.Client.Modules.HelpText
 local HelpText = {}
 
 ---Draw

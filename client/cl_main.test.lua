@@ -1,6 +1,6 @@
 
----@type REC_Utils.Client.Api
-local clUtilsApi = require "@REC_Utils.client.cl_api"
+---@type RecUtils.Client.Api
+local clUtilsApi = require "@rec_utils.client.cl_api"
 
 RegisterCommand("raycast", function ()
     clUtilsApi.Raycast:toggle()

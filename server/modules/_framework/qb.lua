@@ -3,12 +3,12 @@
 ---     Support QBCORE
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
-local ready = require "@REC_Utils.server.modules._framework._ready"
+local ready = require "@rec_utils.server.modules._framework._ready"
 
 local apiShEnums = shApi.Enums
 local frameworkTypes = apiShEnums.FrameworkTypes
@@ -17,7 +17,7 @@ if framework ~= frameworkTypes.qb then
     return
 end
 
----@type REC_Utils.Server.Modules.Framework
+---@type RecUtils.Server.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local QB = {}
 
@@ -27,7 +27,7 @@ QB.getResourceName, QB.isReady, QB.waitUntilReady = ready("qb-core")
 --- map a qb-core Player onto the PlayerData shape
 ---]]
 ---@param player table
----@return REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+---@return RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
 local function toPlayerData(player)
     local playerData = player.PlayerData or {}
     local charinfo = playerData.charinfo or {}
@@ -60,7 +60,7 @@ function QB:getPlayers()
     ---@type table<integer, table>
     local qbPlayers = exports["qb-core"]:GetCoreObject().Functions.GetQBPlayers() or {}
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return[]
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return[]
     local players = {}
     for _, player in pairs(qbPlayers) do
         players[#players+1] = {
@@ -122,7 +122,7 @@ function QB:getMoneys(playerId)
         return nil
     end
 
-    ---@type table<REC_Utils.Server.Modules.Framework.MoneyTypes, integer>
+    ---@type table<RecUtils.Server.Modules.Framework.MoneyTypes, integer>
     local moneys = {}
     for moneyType, amount in pairs(money) do
         if type(amount) == "number" then
@@ -229,7 +229,7 @@ end
 ---]]
 function QB:getJobs()
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local jobs = {}
 
     ---@type table<string, table>|nil
@@ -293,7 +293,7 @@ end
 ---]]
 function QB:getGangs()
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local gangs = {}
 
     ---@type table<string, table>|nil
@@ -385,7 +385,7 @@ end
 function QB:setOnMoneyChange(onMoneyChange)
 
     ---@param src integer
-    ---@param moneyType REC_Utils.Server.Modules.Framework.MoneyTypes
+    ---@param moneyType RecUtils.Server.Modules.Framework.MoneyTypes
     ---@param amount integer
     ---@param actionType "add" | "remove" | "set"
     ---@param reason? string

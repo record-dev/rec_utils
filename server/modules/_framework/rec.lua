@@ -1,14 +1,14 @@
 
 ---[[
----     Support REC_Core
+---     Support rec_core
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
-local ready = require "@REC_Utils.server.modules._framework._ready"
+local ready = require "@rec_utils.server.modules._framework._ready"
 
 local apiShEnums = shApi.Enums
 local frameworkTypes = apiShEnums.FrameworkTypes
@@ -17,22 +17,22 @@ if framework ~= frameworkTypes.rec then
     return
 end
 
----@type REC_Utils.Server.Modules.Framework
+---@type RecUtils.Server.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local REC = {}
 
-REC.getResourceName, REC.isReady, REC.waitUntilReady = ready("REC_Core")
+REC.getResourceName, REC.isReady, REC.waitUntilReady = ready("rec_core")
 
-local recCore = exports.REC_Core
+local recCore = exports.rec_core
 
 ---[[
----     REC_Core snapshot -> the shape every adapter returns
+---     rec_core snapshot -> the shape every adapter returns
 ---]]
----@param character REC_Core.Server.Character
----@return REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+---@param character RecCore.Server.Character
+---@return RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
 local function toPlayerData(character)
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
     return {
         source = character.playerId,
         citizenId = character.citizenId,
@@ -53,10 +53,10 @@ end
 
 function REC:getPlayers()
 
-    ---@type REC_Core.Server.Character[]
+    ---@type RecCore.Server.Character[]
     local characters = recCore:getPlayers() or {}
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return[]
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return[]
     local players = {}
 
     for _, character in ipairs(characters) do
@@ -73,7 +73,7 @@ end
 ---]]
 function REC:getPlayerData(playerId)
 
-    ---@type REC_Core.Server.Character|nil
+    ---@type RecCore.Server.Character|nil
     local character = recCore:getPlayerData(playerId)
     if character == nil then
         print(("^1failed to get player. playerId: %d^0"):format(playerId))
@@ -92,7 +92,7 @@ end
 
 ---[[
 --- Get every currency the player holds
---- REC_Core account names are whatever config.accounts says, they pass through as-is
+--- rec_core account names are whatever config.accounts says, they pass through as-is
 ---]]
 function REC:getMoneys(playerId)
 
@@ -120,7 +120,7 @@ end
 
 ---[[
 --- Add money to one of the player's currencies
---- REC_Core account names are whatever config.accounts says, they pass through as-is
+--- rec_core account names are whatever config.accounts says, they pass through as-is
 ---]]
 function REC:addMoney(playerId, amount, moneyType)
     return recCore:addMoney(playerId, moneyType or "bank", amount) == true
@@ -142,10 +142,10 @@ end
 
 function REC:getJobs()
 
-    ---@type table<string, REC_Core.Shared.Groups.Label>
+    ---@type table<string, RecCore.Shared.Groups.Label>
     local jobs = recCore:getJobs() or {}
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local result = {}
 
     for name, job in pairs(jobs) do
@@ -168,10 +168,10 @@ end
 
 function REC:getGangs()
 
-    ---@type table<string, REC_Core.Shared.Groups.Label>
+    ---@type table<string, RecCore.Shared.Groups.Label>
     local gangs = recCore:getGangs() or {}
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local result = {}
 
     for name, gang in pairs(gangs) do
@@ -206,7 +206,7 @@ end
 function REC:setOnPlayerLoaded(onPlayerLoaded)
 
     ---@param src integer
-    AddEventHandler("REC_Core:server:onPlayerLoaded", function (src)
+    AddEventHandler("rec_core:server:onPlayerLoaded", function (src)
         onPlayerLoaded(src)
     end)
 end
@@ -214,19 +214,19 @@ end
 function REC:setOnPlayerUnLoaded(onPlayerUnLoaded)
 
     ---@param src integer
-    AddEventHandler("REC_Core:server:onPlayerUnloaded", function (src)
+    AddEventHandler("rec_core:server:onPlayerUnloaded", function (src)
         onPlayerUnLoaded(src)
     end)
 end
 
 ---[[
----     REC_Core emits (source, payload) with the delta signed and the reason always set
+---     rec_core emits (source, payload) with the delta signed and the reason always set
 ---]]
 function REC:setOnMoneyChange(onMoneyChange)
 
     ---@param src integer
-    ---@param payload REC_Core.Server.Main.MoneyChange.Payload
-    AddEventHandler("REC_Core:server:onMoneyChange", function (src, payload)
+    ---@param payload RecCore.Server.Main.MoneyChange.Payload
+    AddEventHandler("rec_core:server:onMoneyChange", function (src, payload)
 
         if type(payload) ~= "table" or type(payload.delta) ~= "number" or payload.delta == 0 then
             return
@@ -264,7 +264,7 @@ function REC:characterSchema()
 end
 
 ---[[
----     REC_Core keeps no vehicle table
+---     rec_core keeps no vehicle table
 ---]]
 function REC:vehicleSchema()
     return nil

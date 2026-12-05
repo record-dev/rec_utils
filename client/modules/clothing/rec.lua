@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local clothing = apiShCfg.clothing
 
@@ -12,15 +12,15 @@ if clothing ~= clothingTypes.rec then
 end
 
 ---[[
----     REC_Clothing is detected while it is installed, not only started, so every
+---     rec_clothing is detected while it is installed, not only started, so every
 ---     call checks the state and does nothing while it is stopped.
 ---]]
 ---@return boolean
 local function isStarted()
-    return GetResourceState("REC_Clothing") == "started"
+    return GetResourceState("rec_clothing") == "started"
 end
 
----@type REC_Utils.Client.Modules.Clothing
+---@type RecUtils.Client.Modules.Clothing
 ---@diagnostic disable-next-line: missing-fields
 local REC_CLOTHING = {}
 
@@ -30,7 +30,7 @@ function REC_CLOTHING:getClothing()
         return nil
     end
 
-    return exports.REC_Clothing:getPedAppearance(cache.ped)
+    return exports.rec_clothing:getPedAppearance(cache.ped)
 end
 
 -- a full appearance (model / head blend) changes the ped, anything else is an outfit
@@ -41,11 +41,11 @@ function REC_CLOTHING:setClothing(clothingData)
     end
 
     if clothingData.model ~= nil or clothingData.headBlend ~= nil then
-        exports.REC_Clothing:setPlayerAppearance(clothingData)
+        exports.rec_clothing:setPlayerAppearance(clothingData)
         return true
     end
 
-    return exports.REC_Clothing:applyOutfit(clothingData) == true
+    return exports.rec_clothing:applyOutfit(clothingData) == true
 end
 
 function REC_CLOTHING:openMenu(cb, fullCustomization)
@@ -57,7 +57,7 @@ function REC_CLOTHING:openMenu(cb, fullCustomization)
         return false
     end
 
-    return exports.REC_Clothing:openCustomization({
+    return exports.rec_clothing:openCustomization({
         preset = fullCustomization == true and "full" or "clothing",
     }, cb)
 end
@@ -68,7 +68,7 @@ function REC_CLOTHING:saveOutfit(name)
         return false
     end
 
-    return exports.REC_Clothing:saveOutfit(name) == true
+    return exports.rec_clothing:saveOutfit(name) == true
 end
 
 function REC_CLOTHING:loadOutfit(name)
@@ -77,7 +77,7 @@ function REC_CLOTHING:loadOutfit(name)
         return false
     end
 
-    return exports.REC_Clothing:loadOutfit(name) == true
+    return exports.rec_clothing:loadOutfit(name) == true
 end
 
 return REC_CLOTHING

@@ -4,8 +4,8 @@
 ---     hunger / thirst / stress live in PlayerData.metadata (0 to 100, 100 is full)
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
@@ -18,7 +18,7 @@ end
 
 local qbx_core = exports.qbx_core
 
----@type REC_Utils.Client.Modules.Status
+---@type RecUtils.Client.Modules.Status
 ---@diagnostic disable-next-line: missing-fields
 local QBOX = {}
 

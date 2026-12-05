@@ -1,29 +1,29 @@
 
----@type REC_Library.Client.API, REC_Library.Shared.API
-local clApi, shApi = require "@REC_Library.client.cl_api", require "@REC_Library.shared.sh_api"
+---@type RecLib.Client.API, RecLib.Shared.API
+local clApi, shApi = require "@rec_lib.client.cl_api", require "@rec_lib.shared.sh_api"
 
----@type REC_Utils.Shared.Enum
-local shEnum = require "@REC_Utils.shared.sh_enum"
+---@type RecUtils.Shared.Enum
+local shEnum = require "@rec_utils.shared.sh_enum"
 local placeEntityTypes = shEnum.placeentityTypes
 
----@class REC_Utils.Client.Modules.Dev.EntityPlacerConfig
+---@class RecUtils.Client.Modules.Dev.EntityPlacerConfig
 ---@field menuID string
 ---@field model string
 ---@field placeMode "ray" | "properly"
----@field currentEntity REC_Library.Client.Class.Object.Object
+---@field currentEntity RecLib.Client.Class.Object.Object
 ---@field offsets vector3
----@field placedEntities table<integer, REC_Utils.Client.Modules.Dev.EntityPlacerConfig.PlacedEntity>
----@field onJustPressE? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressBackSpace? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressLeftMouse? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressScrollUpMouse? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressScrollDownMouse? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressM? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressSpace? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
----@field onJustPressEnter? fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@field placedEntities table<integer, RecUtils.Client.Modules.Dev.EntityPlacerConfig.PlacedEntity>
+---@field onJustPressE? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressBackSpace? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressLeftMouse? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressScrollUpMouse? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressScrollDownMouse? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressM? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressSpace? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
+---@field onJustPressEnter? fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@field isActive boolean
 
----@class REC_Utils.Client.Modules.Dev.EntityPlacerConfigBuilder: REC_Utils.Client.Modules.Dev.EntityPlacerConfig
+---@class RecUtils.Client.Modules.Dev.EntityPlacerConfigBuilder: RecUtils.Client.Modules.Dev.EntityPlacerConfig
 local EntityPlacerConfigBuilder = {}
 EntityPlacerConfigBuilder.__index = EntityPlacerConfigBuilder
 
@@ -48,7 +48,7 @@ function EntityPlacerConfigBuilder:new(model)
     return instance
 end
 
----@param onJustPressE fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressE fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressE(onJustPressE)
     if onJustPressE == nil then return self end
@@ -56,7 +56,7 @@ function EntityPlacerConfigBuilder:setOnJustPressE(onJustPressE)
     return self
 end
 
----@param onJustPressBackSpace fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressBackSpace fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressBackSpace(onJustPressBackSpace)
     if onJustPressBackSpace == nil then return self end
@@ -64,7 +64,7 @@ function EntityPlacerConfigBuilder:setOnJustPressBackSpace(onJustPressBackSpace)
     return self
 end
 
----@param onJustPressLeftMouse fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressLeftMouse fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressLeftMouse(onJustPressLeftMouse)
     if onJustPressLeftMouse == nil then return self end
@@ -72,7 +72,7 @@ function EntityPlacerConfigBuilder:setOnJustPressLeftMouse(onJustPressLeftMouse)
     return self
 end
 
----@param onJustPressScrollUpMouse fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressScrollUpMouse fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressScrollUpMouse(onJustPressScrollUpMouse)
     if onJustPressScrollUpMouse == nil then return self end
@@ -80,7 +80,7 @@ function EntityPlacerConfigBuilder:setOnJustPressScrollUpMouse(onJustPressScroll
     return self
 end
 
----@param onJustPressScrollDownMouse fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressScrollDownMouse fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressScrollDownMouse(onJustPressScrollDownMouse)
     if onJustPressScrollDownMouse == nil then return self end
@@ -88,7 +88,7 @@ function EntityPlacerConfigBuilder:setOnJustPressScrollDownMouse(onJustPressScro
     return self
 end
 
----@param onJustPressM fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressM fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressM(onJustPressM)
     if onJustPressM == nil then return self end
@@ -96,7 +96,7 @@ function EntityPlacerConfigBuilder:setOnJustPressM(onJustPressM)
     return self
 end
 
----@param onJustPressSpace fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressSpace fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressSpace(onJustPressSpace)
     if onJustPressSpace == nil then return self end
@@ -104,7 +104,7 @@ function EntityPlacerConfigBuilder:setOnJustPressSpace(onJustPressSpace)
     return self
 end
 
----@param onJustPressEnter fun(self: REC_Utils.Client.Modules.Dev.EntityPlacer, )
+---@param onJustPressEnter fun(self: RecUtils.Client.Modules.Dev.EntityPlacer, )
 ---@return self
 function EntityPlacerConfigBuilder:setOnJustPressEnter(onJustPressEnter)
     if onJustPressEnter == nil then return self end
@@ -114,7 +114,7 @@ end
 
 return EntityPlacerConfigBuilder
 
----@class REC_Utils.Client.Modules.Dev.EntityPlacerConfig.PlacedEntity
+---@class RecUtils.Client.Modules.Dev.EntityPlacerConfig.PlacedEntity
 ---@field handle integer
 ---@field model string
 ---@field coords vector3

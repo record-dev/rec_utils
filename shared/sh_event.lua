@@ -1,11 +1,11 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 
 ---@type string
 local prefix = GetCurrentResourceName()
 
----@class REC_Utils.Shared.Events
+---@class RecUtils.Shared.Events
 local events = {
 
     client = {

@@ -1,5 +1,5 @@
 
----@class REC_Utils.Shared.Config
+---@class RecUtils.Shared.Config
 local config = {}
 
 

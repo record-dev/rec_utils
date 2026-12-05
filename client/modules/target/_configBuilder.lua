@@ -1,5 +1,5 @@
 
----@class REC_Utils.Client.Modules.Target.TargetOptionsConfig
+---@class RecUtils.Client.Modules.Target.TargetOptionsConfig
 ---@field label string
 ---@field distance? number
 ---@field icon? string
@@ -9,7 +9,7 @@
 ---@field onSelect? fun(...)
 ---@field debugMode boolean
 
----@class REC_Utils.Client.Modules.Target.TargetOptionsConfigBuilder: REC_Utils.Client.Modules.Target.TargetOptionsConfig
+---@class RecUtils.Client.Modules.Target.TargetOptionsConfigBuilder: RecUtils.Client.Modules.Target.TargetOptionsConfig
 local TargetOptionsConfigBuilder = {}
 TargetOptionsConfigBuilder.__index = TargetOptionsConfigBuilder
 

@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local medical = apiShCfg.medical
 
@@ -13,7 +13,7 @@ end
 
 local qbx_medic = exports.qbx_medical
 
----@type REC_Utils.Client.Modules.Medical
+---@type RecUtils.Client.Modules.Medical
 ---@diagnostic disable-next-line: missing-fields
 local QBX_MEDICAL = {}
 

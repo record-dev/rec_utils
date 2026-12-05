@@ -1,6 +1,6 @@
 
----@type REC_Library.Client.API, REC_Library.Shared.API
-local clApi, shApi = require "@REC_Library.client.cl_api", require "@REC_Library.shared.sh_api"
+---@type RecLib.Client.API, RecLib.Shared.API
+local clApi, shApi = require "@rec_lib.client.cl_api", require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local target = apiShCfg.target
 
@@ -11,7 +11,7 @@ if target ~= medicalTypes.ox then
     return
 end
 
----@type REC_Utils.Client.Modules.Target
+---@type RecUtils.Client.Modules.Target
 ---@diagnostic disable-next-line: missing-fields
 local OX_TARGET = {}
 

@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 local inventory = apiShCfg.inventory
@@ -13,7 +13,7 @@ if inventory ~= invTypes.qb then
     return
 end
 
----@type REC_Utils.Server.Modules.Inventory
+---@type RecUtils.Server.Modules.Inventory
 ---@diagnostic disable-next-line: missing-fields
 local QB_INVENTORY = {}
 
@@ -125,11 +125,11 @@ function QB_INVENTORY:getItem(inv, item, metaData)
     local filter = assertMetaData(metaData)
 
     ---@param name string
-    ---@return REC_Utils.Server.Modules.Inventory.GetItem.Return
+    ---@return RecUtils.Server.Modules.Inventory.GetItem.Return
     local function count(name)
         local shared = getSharedItem(name)
 
-        ---@type REC_Utils.Server.Modules.Inventory.GetItem.Return
+        ---@type RecUtils.Server.Modules.Inventory.GetItem.Return
         local result = {
             name = name,
             count = 0,
@@ -168,7 +168,7 @@ function QB_INVENTORY:getItem(inv, item, metaData)
         return count(item)
     end
 
-    ---@type REC_Utils.Server.Modules.Inventory.GetItem.Return[]
+    ---@type RecUtils.Server.Modules.Inventory.GetItem.Return[]
     local results = {}
     for _, name in ipairs(toNameList(item)) do
         results[#results+1] = count(name)

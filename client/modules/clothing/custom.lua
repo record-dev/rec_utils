@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local clothing = apiShCfg.clothing
 
@@ -11,14 +11,14 @@ if clothing ~= clothingTypes.custom then
     return
 end
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
 -- standard ped component ids, and the prop ids worth reading back (hat, glasses, ear, watch, bracelet)
 local COMPONENT_IDS = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 }
 local PROP_IDS = { 0, 1, 2, 6, 7 }
 
----@type REC_Utils.Client.Modules.Clothing
+---@type RecUtils.Client.Modules.Clothing
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_CLOTHING = {}
 

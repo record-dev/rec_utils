@@ -1,10 +1,10 @@
 
 ---[[
----     Support REC_Bank
+---     Support rec_bank
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local bankType = apiShCfg.bank
 
@@ -15,9 +15,9 @@ if bankType ~= bankTypes.rec then
     return
 end
 
-local recBank = exports.REC_Bank
+local recBank = exports.rec_bank
 
----@type REC_Utils.Server.Modules.Bank
+---@type RecUtils.Server.Modules.Bank
 ---@diagnostic disable-next-line: missing-fields
 local REC_BANKING = {}
 

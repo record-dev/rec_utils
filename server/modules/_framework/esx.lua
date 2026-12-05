@@ -3,12 +3,12 @@
 ---     Support ESX
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
-local ready = require "@REC_Utils.server.modules._framework._ready"
+local ready = require "@rec_utils.server.modules._framework._ready"
 
 local apiShEnums = shApi.Enums
 local frameworkTypes = apiShEnums.FrameworkTypes
@@ -17,7 +17,7 @@ if framework ~= frameworkTypes.esx then
     return
 end
 
----@type REC_Utils.Server.Modules.Framework
+---@type RecUtils.Server.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local ESX = {}
 
@@ -31,7 +31,7 @@ local esx = exports.es_extended:getSharedObject()
 --- ESX has no standard onDuty, so an undefined value counts as on duty
 ---]]
 ---@param xPlayer table
----@return REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+---@return RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
 local function toPlayerData(xPlayer)
     local job = xPlayer.job or {}
 
@@ -61,7 +61,7 @@ function ESX:getPlayers()
     ---@type table[]
     local xPlayers = esx.GetExtendedPlayers() or {}
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return[]
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return[]
     local players = {}
     for _, xPlayer in pairs(xPlayers) do
         players[#players+1] = {
@@ -106,7 +106,7 @@ end
 ---[[
 --- ESX account names mapped onto the shared currency kinds
 ---]]
----@type table<string, REC_Utils.Server.Modules.Framework.MoneyTypes>
+---@type table<string, RecUtils.Server.Modules.Framework.MoneyTypes>
 local accountNameToMoneyType = {
     money = "cash",
     bank = "bank",
@@ -134,7 +134,7 @@ function ESX:getMoneys(playerId)
         return nil
     end
 
-    ---@type table<REC_Utils.Server.Modules.Framework.MoneyTypes, integer>
+    ---@type table<RecUtils.Server.Modules.Framework.MoneyTypes, integer>
     local moneys = {}
     for _, account in pairs(accounts) do
 
@@ -167,7 +167,7 @@ end
 ---[[
 --- shared currency kinds mapped back onto ESX account names
 ---]]
----@type table<REC_Utils.Server.Modules.Framework.MoneyTypes, string>
+---@type table<RecUtils.Server.Modules.Framework.MoneyTypes, string>
 local moneyTypeToAccountName = {
     cash = "money",
     bank = "bank",
@@ -292,7 +292,7 @@ function ESX:getJobs()
     ---@type table<string, table>
     local esxJobs = esx.GetJobs() or {}
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local jobs = {}
     for name, job in pairs(esxJobs) do
         jobs[name] = {
@@ -380,7 +380,7 @@ end
 ---]]
 function ESX:setOnMoneyChange(onMoneyChange)
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.MoneyTypes>
+    ---@type table<string, RecUtils.Server.Modules.Framework.MoneyTypes>
     local accountMapping = {
         money = "cash",
         bank = "bank",

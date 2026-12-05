@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local dispatch = apiShCfg.dispatch
 
@@ -11,17 +11,17 @@ if dispatch ~= dispatchTypes.rec then
     return
 end
 
----@type REC_Utils.Server.Modules.Dispatch
+---@type RecUtils.Server.Modules.Dispatch
 ---@diagnostic disable-next-line: missing-fields
 local REC_DISPATCH = {}
 
 function REC_DISPATCH:call(config)
 
-    if GetResourceState("REC_Dispatch") ~= "started" then
+    if GetResourceState("rec_dispatch") ~= "started" then
         return false
     end
 
-    local id = exports.REC_Dispatch:createAlert({
+    local id = exports.rec_dispatch:createAlert({
         code = config.code,
         codeName = config.codeName,
         title = config.title,

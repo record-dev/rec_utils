@@ -8,12 +8,12 @@
 ---     https://discord.com/developers/docs/components/reference
 ---]]
 
----@class REC_Utils.Server.Modules.WebHook.ComponentsBuilder
+---@class RecUtils.Server.Modules.WebHook.ComponentsBuilder
 ---@field components table[]
 local ComponentsBuilder = {}
 ComponentsBuilder.__index = ComponentsBuilder
 
----@enum REC_Utils.Server.Modules.WebHook.ComponentTypes
+---@enum RecUtils.Server.Modules.WebHook.ComponentTypes
 local componentTypes = {
     section      = 9,
     text         = 10,
@@ -24,7 +24,7 @@ local componentTypes = {
     container    = 17,
 }
 
----@enum REC_Utils.Server.Modules.WebHook.SeparatorSpacing
+---@enum RecUtils.Server.Modules.WebHook.SeparatorSpacing
 local separatorSpacings = {
     small = 1,
     large = 2,
@@ -38,7 +38,7 @@ function ComponentsBuilder:new()
     return instance
 end
 
----@param value REC_Utils.Server.Modules.WebHook.ComponentsBuilder|table[]
+---@param value RecUtils.Server.Modules.WebHook.ComponentsBuilder|table[]
 ---@return table[]
 local function toComponents(value)
 
@@ -140,7 +140,7 @@ end
 ---[[
 ---     A box with an accent bar on the left, holding the components of another builder
 ---]]
----@param inner REC_Utils.Server.Modules.WebHook.ComponentsBuilder|table[]
+---@param inner RecUtils.Server.Modules.WebHook.ComponentsBuilder|table[]
 ---@param accentColor? integer 0xRRGGBB, no bar when omitted
 ---@param spoiler? boolean
 ---@return self
