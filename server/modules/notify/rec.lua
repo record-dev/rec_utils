@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local notify = apiShCfg.notify
 
@@ -11,13 +11,13 @@ if notify ~= notifyTypes.rec then
     return
 end
 
----@type REC_Utils.Server.Modules.Notify
+---@type RecUtils.Server.Modules.Notify
 ---@diagnostic disable-next-line: missing-fields
 local REC_NOTIFY = {}
 
 function REC_NOTIFY:trigger(playerId, notifyType, title, msg, duration, playSound)
-    -- the REC_Notify toast, the sound per type comes from its config
-    exports.REC_Notify:notify(playerId, {
+    -- the rec_notify toast, the sound per type comes from its config
+    exports.rec_notify:notify(playerId, {
         type        = notifyType,
         title       = title,
         description = msg,

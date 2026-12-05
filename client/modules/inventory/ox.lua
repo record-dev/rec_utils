@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local inventory = apiShCfg.inventory
 
@@ -11,7 +11,7 @@ if inventory ~= invTypes.ox then
     return
 end
 
----@type REC_Utils.Client.Modules.Inventory
+---@type RecUtils.Client.Modules.Inventory
 ---@diagnostic disable-next-line: missing-fields
 local OX_INVENTORY = {}
 
@@ -32,6 +32,15 @@ function OX_INVENTORY:setIsBusy(isBusy)
 
     -- https://overextended.dev/docs/ox_inventory/Functions/Client#invbusy
     LocalPlayer.state.invBusy = isBusy
+    return true
+end
+
+function OX_INVENTORY:displayMetadata(labels)
+    if type(labels) ~= "table" then
+        return false
+    end
+
+    ox_inventory:displayMetadata(labels)
     return true
 end
 

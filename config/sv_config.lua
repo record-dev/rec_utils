@@ -1,5 +1,5 @@
 
----@class REC_Utils.Server.Config
+---@class RecUtils.Server.Config
 local config = {}
 
 

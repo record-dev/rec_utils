@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local doorType = apiShCfg.door
 
@@ -54,7 +54,7 @@ local function toDoor(key, data)
     return door
 end
 
----@type REC_Utils.Server.Modules.Door
+---@type RecUtils.Server.Modules.Door
 ---@diagnostic disable-next-line: missing-fields
 local QB_DOOR = {}
 

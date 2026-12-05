@@ -1,11 +1,11 @@
 
----@type REC_Library.Server.API, REC_Library.Shared.API
-local svApi, shApi = require "@REC_Library.server.sv_api", require "@REC_Library.shared.sh_api"
+---@type RecLib.Server.API, RecLib.Shared.API
+local svApi, shApi = require "@rec_lib.server.sv_api", require "@rec_lib.shared.sh_api"
 
----@type REC_Utils.Shared.Config, REC_Utils.Server.Config
-local shCfg, svCfg = require "@REC_Utils.config.sh_config", require "@REC_Utils.config.sv_config"
+---@type RecUtils.Shared.Config, RecUtils.Server.Config
+local shCfg, svCfg = require "@rec_utils.config.sh_config", require "@rec_utils.config.sv_config"
 
----@class REC_Utils.Server.Utils
+---@class RecUtils.Server.Utils
 local utils = {}
 
 

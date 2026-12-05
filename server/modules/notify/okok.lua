@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local notify = apiShCfg.notify
 
@@ -11,7 +11,7 @@ if notify ~= notifyTypes.okok then
     return
 end
 
----@type REC_Utils.Server.Modules.Notify
+---@type RecUtils.Server.Modules.Notify
 ---@diagnostic disable-next-line: missing-fields
 local OKOK_NOTIFY = {}
 

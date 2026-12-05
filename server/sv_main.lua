@@ -1,9 +1,9 @@
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
----@type REC_Utils.Server.Api
-local svUtilsApi = require "@REC_Utils.server.sv_api"
+---@type RecUtils.Server.Api
+local svUtilsApi = require "@rec_utils.server.sv_api"
 
 RegisterNetEvent(events.server.clothingSaveOutfit, function (name, clothingData)
     local src = source

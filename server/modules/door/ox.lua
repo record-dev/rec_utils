@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local doorType = apiShCfg.door
 
@@ -13,7 +13,7 @@ end
 
 local ox_doorlock = exports.ox_doorlock
 
----@type REC_Utils.Server.Modules.Door
+---@type RecUtils.Server.Modules.Door
 ---@diagnostic disable-next-line: missing-fields
 local OX_DOOR = {}
 

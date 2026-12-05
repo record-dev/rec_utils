@@ -3,12 +3,12 @@
 ---     Support OX_CORE
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
-local ready = require "@REC_Utils.server.modules._framework._ready"
+local ready = require "@rec_utils.server.modules._framework._ready"
 
 local apiShEnums = shApi.Enums
 local frameworkTypes = apiShEnums.FrameworkTypes
@@ -17,7 +17,7 @@ if framework ~= frameworkTypes.ox then
     return
 end
 
----@type REC_Utils.Server.Modules.Framework
+---@type RecUtils.Server.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local OX = {}
 
@@ -37,7 +37,7 @@ end
 --- activeGroup wins, otherwise the first group found is used
 ---]]
 ---@param playerId integer
----@return REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData.Job
+---@return RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData.Job
 local function getJobFromGroups(playerId)
 
     ---@type table<string, integer>
@@ -78,7 +78,7 @@ function OX:getPlayers()
     ---@type table[]
     local oxPlayers = ox_core:GetPlayers() or {}
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return[]
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return[]
     local players = {}
     for _, v in pairs(oxPlayers) do
 
@@ -128,7 +128,7 @@ function OX:getPlayerData(playerId)
     ---@type string|nil
     local lastName = ox_core:CallPlayer(playerId, "get", "lastName")
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
     return {
         source = player.source,
         citizenId = tostring(player.stateId),
@@ -170,7 +170,7 @@ function OX:getMoneys(playerId)
 
     if warnedAboutMoneys == false then
         warnedAboutMoneys = true
-        print("^3getMoneys is not implemented for ox_core. implement it in REC_Utils/server/modules/_framework/ox.lua^0")
+        print("^3getMoneys is not implemented for ox_core. implement it in rec_utils/server/modules/_framework/ox.lua^0")
     end
 
     -- resolve the accounts of the character behind playerId and return them in the shape below
@@ -211,7 +211,7 @@ function OX:addMoney(playerId, amount, moneyType)
 
     if warnedAboutAddMoney == false then
         warnedAboutAddMoney = true
-        print("^3addMoney is not implemented for ox_core. implement it in REC_Utils/server/modules/_framework/ox.lua^0")
+        print("^3addMoney is not implemented for ox_core. implement it in rec_utils/server/modules/_framework/ox.lua^0")
     end
 
     -- resolve the character behind playerId and credit the account here
@@ -236,7 +236,7 @@ function OX:removeMoney(playerId, amount, moneyType)
 
     if warnedAboutRemoveMoney == false then
         warnedAboutRemoveMoney = true
-        print("^3removeMoney is not implemented for ox_core. implement it in REC_Utils/server/modules/_framework/ox.lua^0")
+        print("^3removeMoney is not implemented for ox_core. implement it in rec_utils/server/modules/_framework/ox.lua^0")
     end
 
     -- resolve the character behind playerId and debit the account here
@@ -303,7 +303,7 @@ function OX:getJobs()
     ---@type string[]
     local names = ox_core:GetGroupsByType("job") or {}
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local jobs = {}
     for _, name in ipairs(names) do
         local group = getGroup(name)
@@ -369,7 +369,7 @@ function OX:getGangs()
     ---@type string[]
     local names = ox_core:GetGroupsByType("gang") or {}
 
-    ---@type table<string, REC_Utils.Server.Modules.Framework.GetJobs.Return>
+    ---@type table<string, RecUtils.Server.Modules.Framework.GetJobs.Return>
     local gangs = {}
     for _, name in ipairs(names) do
         local group = getGroup(name)
@@ -469,7 +469,7 @@ end
 ---     handler from it when you need the flow figures on ox.
 ---]]
 function OX:setOnMoneyChange(onMoneyChange)
-    print("^3[REC_Utils] ox_core exposes no money change event, flow tracking stays empty^0")
+    print("^3[rec_utils] ox_core exposes no money change event, flow tracking stays empty^0")
 end
 
 

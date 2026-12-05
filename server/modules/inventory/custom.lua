@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local inventory = apiShCfg.inventory
 
@@ -11,7 +11,7 @@ if inventory ~= invTypes.custom then
     return
 end
 
----@type REC_Utils.Server.Modules.Inventory
+---@type RecUtils.Server.Modules.Inventory
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_INVENTORY = {}
 
@@ -67,6 +67,31 @@ function CUSTOM_INVENTORY:canCarryItem(inv, item)
 
 
     return true
+end
+
+function CUSTOM_INVENTORY:getSlot(inv, slot)
+    return nil
+end
+
+function CUSTOM_INVENTORY:setMetadata(inv, slot, metadata)
+    return false
+end
+
+function CUSTOM_INVENTORY:getDurability(inv, slot)
+    return nil
+end
+
+function CUSTOM_INVENTORY:setDurability(inv, slot, durability)
+    return false
+end
+
+function CUSTOM_INVENTORY:capabilities()
+    return {
+        metadata = false,
+        slotWrite = false,
+        stashItems = false,
+        metadataStacks = false,
+    }
 end
 
 function CUSTOM_INVENTORY:registerStash(id, label, slots, maxWeight, owner, groups, coords)

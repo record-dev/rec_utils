@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local vehiclefuel = apiShCfg.vehiclefuel
 
@@ -13,7 +13,7 @@ end
 
 -- local custom_fuel = exports["cdn-fuel"]
 
----@type REC_Utils.Client.Modules.VehicleFuel
+---@type RecUtils.Client.Modules.VehicleFuel
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_FUEL = {}
 

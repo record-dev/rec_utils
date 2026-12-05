@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local bankType = apiShCfg.bank
 
@@ -13,7 +13,7 @@ end
 
 local qb_Banking = exports["qb-banking"]
 
----@type REC_Utils.Server.Modules.Bank
+---@type RecUtils.Server.Modules.Bank
 ---@diagnostic disable-next-line: missing-fields
 local QB_BANKING = {}
 

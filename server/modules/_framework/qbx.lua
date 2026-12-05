@@ -3,12 +3,12 @@
 ---     Support QBOX
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
-local ready = require "@REC_Utils.server.modules._framework._ready"
+local ready = require "@rec_utils.server.modules._framework._ready"
 
 local apiShEnums = shApi.Enums
 local frameworkTypes = apiShEnums.FrameworkTypes
@@ -17,7 +17,7 @@ if framework ~= frameworkTypes.qbx then
     return
 end
 
----@type REC_Utils.Server.Modules.Framework
+---@type RecUtils.Server.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local QBOX = {}
 
@@ -28,7 +28,7 @@ local qbx_core = exports.qbx_core
 function QBOX:getPlayers()
     local qbPlayers = qbx_core:GetQBPlayers()
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return[]
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return[]
     local players = {}
     for _, v in pairs(qbPlayers) do
         local playerData = v.PlayerData
@@ -69,7 +69,7 @@ function QBOX:getPlayerData(playerId)
 
     local playerData = player.PlayerData
 
-    ---@type REC_Utils.Server.Modules.Framework.GetPlayers.Return.PlayerData
+    ---@type RecUtils.Server.Modules.Framework.GetPlayers.Return.PlayerData
     return {
         source = playerData.source,
         citizenId = playerData.citizenid,
@@ -120,7 +120,7 @@ function QBOX:getMoneys(playerId)
         return nil
     end
 
-    ---@type table<REC_Utils.Server.Modules.Framework.MoneyTypes, integer>
+    ---@type table<RecUtils.Server.Modules.Framework.MoneyTypes, integer>
     local moneys = {}
     for moneyType, amount in pairs(money) do
         if type(amount) == "number" then
@@ -352,7 +352,7 @@ end
 function QBOX:setOnMoneyChange(onMoneyChange)
 
     ---@param src integer
-    ---@param moneyType REC_Utils.Server.Modules.Framework.MoneyTypes
+    ---@param moneyType RecUtils.Server.Modules.Framework.MoneyTypes
     ---@param amount integer
     ---@param actionType "add" | "remove" | "set"
     ---@param reason? string

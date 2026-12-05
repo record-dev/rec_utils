@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local garage = apiShCfg.garage
 
@@ -11,11 +11,11 @@ if garage ~= garageTypes.qb then
     return
 end
 
----@type REC_Utils.Shared.Enum
-local shEnums = require "@REC_Utils.shared.sh_enum"
+---@type RecUtils.Shared.Enum
+local shEnums = require "@rec_utils.shared.sh_enum"
 local vehicleStates = shEnums.garageVehicleStates
 
----@type REC_Utils.Server.Modules.Garage
+---@type RecUtils.Server.Modules.Garage
 ---@diagnostic disable-next-line: missing-fields
 local QB_GARAGE = {}
 
@@ -43,7 +43,7 @@ local function qbTrim(value)
 end
 
 ---@param record table player_vehicles row
----@return REC_Utils.Server.Modules.Garage.Vehicle
+---@return RecUtils.Server.Modules.Garage.Vehicle
 local function toVehicle(record)
     return {
         id = record.id,
@@ -85,7 +85,7 @@ end
 -- depot is the impound lot, gang / job garages are shared and the rest are personal
 function QB_GARAGE:getGarages()
 
-    ---@type table<string, REC_Utils.Server.Modules.Garage.GarageInfo>
+    ---@type table<string, RecUtils.Server.Modules.Garage.GarageInfo>
     local garages = {}
 
     for _, record in ipairs(exports["qb-garages"]:getAllGarages() or {}) do
@@ -130,7 +130,7 @@ function QB_GARAGE:getVehicles(citizenId, filter)
         query = query .. (" AND `state` IN (%s)"):format(table.concat(placeholders, ", "))
     end
 
-    ---@type REC_Utils.Server.Modules.Garage.Vehicle[]
+    ---@type RecUtils.Server.Modules.Garage.Vehicle[]
     local vehicles = {}
 
     for _, record in ipairs(oxmysql:query_async(query, params) or {}) do

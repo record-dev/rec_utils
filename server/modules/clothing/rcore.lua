@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local clothing = apiShCfg.clothing
 
@@ -11,17 +11,17 @@ if clothing ~= clothingTypes.rcore then
     return
 end
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
----@type REC_Utils.Server.Modules.Clothing
+---@type RecUtils.Server.Modules.Clothing
 ---@diagnostic disable-next-line: missing-fields
 local RCORE_CLOTHING = {}
 
 ---@param citizenId string
 ---@param name string
 local function outfitKvpKey(citizenId, name)
-    return ("REC_Utils:clothing:outfit:%s:%s"):format(citizenId, name)
+    return ("rec_utils:clothing:outfit:%s:%s"):format(citizenId, name)
 end
 
 -- opens the clothing menu on the target player, e.g. a tailor dressing a customer
@@ -53,7 +53,7 @@ function RCORE_CLOTHING:loadOutfit(citizenId, name)
 end
 
 function RCORE_CLOTHING:getOutfits(citizenId)
-    local prefix = ("REC_Utils:clothing:outfit:%s:"):format(citizenId)
+    local prefix = ("rec_utils:clothing:outfit:%s:"):format(citizenId)
     local outfits = {}
 
     local handle = StartFindKvp(prefix)

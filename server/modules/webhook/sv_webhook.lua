@@ -1,5 +1,5 @@
 
----@class REC_Utils.Server.Modules.WebHook.WebHook
+---@class RecUtils.Server.Modules.WebHook.WebHook
 ---@field url string
 ---@field userName string
 ---@field avatarUrl? string
@@ -59,7 +59,7 @@ function WebHook:send(content)
 end
 
 ---Send in Embed format
----@param embedData REC_Utils.Server.Modules.WebHook.EmbedOptions
+---@param embedData RecUtils.Server.Modules.WebHook.EmbedOptions
 ---@return boolean
 function WebHook:sendEmbed(embedData)
     if not embedData or type(embedData) ~= "table" then
@@ -87,7 +87,7 @@ end
 ---     Send a Components V2 message (IS_COMPONENTS_V2 flag, no content and no embeds)
 ---     A webhook needs ?with_components=true on its URL for Discord to accept components.
 ---]]
----@param components REC_Utils.Server.Modules.WebHook.ComponentsBuilder|table[]
+---@param components RecUtils.Server.Modules.WebHook.ComponentsBuilder|table[]
 ---@return boolean
 function WebHook:sendComponents(components)
 
@@ -108,14 +108,14 @@ function WebHook:sendComponents(components)
 end
 
 ---@private
----@param options REC_Utils.Server.Modules.WebHook.WebHook.WebhookOptions
+---@param options RecUtils.Server.Modules.WebHook.WebHook.WebhookOptions
 ---@return boolean
 function WebHook:_send(options, ...)
     options = options or {}
 
     local payload = {
         content     = options.content or nil,
-        username    = options.username or "REC_Utils",
+        username    = options.username or "rec_utils",
         avatar_url  = options.avatar_url or nil,
         tts         = options.tts or false,
         embeds      = options.embeds or nil,
@@ -140,7 +140,7 @@ function WebHook:_send(options, ...)
         if err == 200 or err == 204 then
             -- Success (204 No Content is normal)
         else
-            print("^1[REC_Utils] Webhook Error: " .. tostring(err) .. " | Response: " .. tostring(text) .. "^7")
+            print("^1[rec_utils] Webhook Error: " .. tostring(err) .. " | Response: " .. tostring(text) .. "^7")
             print("^1URL: " .. self.url:sub(1, 60) .. "...^7")
         end
     end, 'POST', json.encode(payload, ...), { ['Content-Type'] = 'application/json' })
@@ -148,12 +148,12 @@ function WebHook:_send(options, ...)
     return true
 end
 
----@class REC_Utils.Server.Modules.WebHook.WebHook.WebhookOptions
+---@class RecUtils.Server.Modules.WebHook.WebHook.WebhookOptions
 ---@field content? string
 ---@field username? string
 ---@field avatar_url? string
 ---@field tts? boolean
----@field embeds? REC_Utils.Server.Modules.WebHook.EmbedOptions[]
+---@field embeds? RecUtils.Server.Modules.WebHook.EmbedOptions[]
 ---@field flags? integer
 ---@field components? table[]
 

@@ -4,8 +4,8 @@
 ---     fallback when no framework is detected, fill it in for your own framework
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
@@ -16,7 +16,7 @@ if framework ~= frameworkTypes.custom then
     return
 end
 
----@type REC_Utils.Client.Modules.Status
+---@type RecUtils.Client.Modules.Status
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM = {}
 

@@ -1,14 +1,14 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local medical = apiShCfg.medical
 
 local apiShEnums = shApi.Enums
 local medicalTypes = apiShEnums.MedicalTypes
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
 if medical ~= medicalTypes.qbx then
     return
@@ -17,7 +17,7 @@ end
 -- qbx_medical replicates its death state on the player state bag
 local deathStateBag = "qbx_medical:deathState"
 
----@enum REC_Utils.Server.Modules.Medical.DeathStates
+---@enum RecUtils.Server.Modules.Medical.DeathStates
 local deathStates = {
     alive = 1,
     lastStand = 2,
@@ -28,7 +28,7 @@ local deathStates = {
 ---     Read the replicated death state, alive when the player has none yet
 ---]]
 ---@param playerId integer
----@return REC_Utils.Server.Modules.Medical.DeathStates
+---@return RecUtils.Server.Modules.Medical.DeathStates
 local function getDeathState(playerId)
 
     -- exists check
@@ -44,7 +44,7 @@ local function getDeathState(playerId)
     return deathState
 end
 
----@type REC_Utils.Server.Modules.Medical
+---@type RecUtils.Server.Modules.Medical
 ---@diagnostic disable-next-line: missing-fields
 local QBX_MEDICAL = {}
 

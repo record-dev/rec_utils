@@ -1,8 +1,8 @@
 
----@type REC_Utils.Server.Config
-local shCfg = require "@REC_Utils.config.sh_config"
+---@type RecUtils.Server.Config
+local shCfg = require "@rec_utils.config.sh_config"
 
----@class REC_Utils.Client.Utils
+---@class RecUtils.Client.Utils
 local utils = {}
 
 

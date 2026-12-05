@@ -1,9 +1,9 @@
 
----@type REC_Utils.Shared.Events
-local events = require "@REC_Utils.shared.sh_event"
+---@type RecUtils.Shared.Events
+local events = require "@rec_utils.shared.sh_event"
 
----@type REC_Utils.Client.Api
-local clUtilsApi = require "@REC_Utils.client.cl_api"
+---@type RecUtils.Client.Api
+local clUtilsApi = require "@rec_utils.client.cl_api"
 
 RegisterNetEvent(events.client.kill, function (...)
     SetEntityHealth(cache.ped, 0)

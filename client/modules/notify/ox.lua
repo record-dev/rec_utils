@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local notify = apiShCfg.notify
 
@@ -11,12 +11,12 @@ if notify ~= notifyTypes.ox then
     return
 end
 
----@type REC_Utils.Client.Modules.Notify
+---@type RecUtils.Client.Modules.Notify
 ---@diagnostic disable-next-line: missing-fields
 local OX_NOTIFY = {}
 
 function OX_NOTIFY:trigger(notifyType, title, msg, duration, playSound)
-    -- ox_lib's own event, so this adapter still targets ox_lib and not the REC_Library toast
+    -- ox_lib's own event, so this adapter still targets ox_lib and not the rec_lib toast
     TriggerEvent("ox_lib:notify", {
         type = notifyType,
         title = title,

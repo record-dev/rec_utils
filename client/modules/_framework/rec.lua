@@ -1,10 +1,10 @@
 
 ---[[
----     Support REC_Core
+---     Support rec_core
 ---]]
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local framework = apiShCfg.framework
 
@@ -15,18 +15,18 @@ if framework ~= frameworkTypes.rec then
     return
 end
 
----@type REC_Utils.Client.Modules.Framework
+---@type RecUtils.Client.Modules.Framework
 ---@diagnostic disable-next-line: missing-fields
 local REC = {}
 
 function REC:setOnPlayerLoaded(onPlayerLoaded)
-    AddEventHandler("REC_Core:client:onPlayerLoaded", function (...)
+    AddEventHandler("rec_core:client:onPlayerLoaded", function (...)
         onPlayerLoaded()
     end)
 end
 
 function REC:setOnPlayerUnLoaded(onPlayerUnLoaded)
-    AddEventHandler("REC_Core:client:onPlayerUnloaded", function (...)
+    AddEventHandler("rec_core:client:onPlayerUnloaded", function (...)
         onPlayerUnLoaded()
     end)
 end

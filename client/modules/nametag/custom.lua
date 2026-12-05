@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local nametag = apiShCfg.nametag
 
@@ -11,7 +11,7 @@ if nametag ~= nametagTypes.custom then
     return
 end
 
----@type REC_Utils.Client.Modules.NameTag
+---@type RecUtils.Client.Modules.NameTag
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_NAMETAG = {}
 

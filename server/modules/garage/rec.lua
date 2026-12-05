@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local garage = apiShCfg.garage
 
@@ -11,18 +11,18 @@ if garage ~= garageTypes.rec then
     return
 end
 
----@type REC_Utils.Shared.Enum
-local shEnums = require "@REC_Utils.shared.sh_enum"
+---@type RecUtils.Shared.Enum
+local shEnums = require "@rec_utils.shared.sh_enum"
 local vehicleStates = shEnums.garageVehicleStates
 
----@type REC_Utils.Server.Modules.Garage
+---@type RecUtils.Server.Modules.Garage
 ---@diagnostic disable-next-line: missing-fields
 local REC_GARAGE = {}
 
-local rec_garage = exports.REC_Garage
+local rec_garage = exports.rec_garage
 
----@param row table REC_Garage.Server.Manager.ServerManagerConfigBuilder.VehicleRow
----@return REC_Utils.Server.Modules.Garage.Vehicle
+---@param row table RecGarage.Server.Manager.ServerManagerConfigBuilder.VehicleRow
+---@return RecUtils.Server.Modules.Garage.Vehicle
 local function toVehicle(row)
     return {
         id = row.uid,
@@ -37,7 +37,7 @@ end
 
 function REC_GARAGE:getGarages()
 
-    ---@type table<string, REC_Utils.Server.Modules.Garage.GarageInfo>
+    ---@type table<string, RecUtils.Server.Modules.Garage.GarageInfo>
     local garages = {}
 
     for key, info in pairs(rec_garage:getGarages() or {}) do
@@ -52,7 +52,7 @@ function REC_GARAGE:getGarages()
     return garages
 end
 
--- REC_Garage only tracks vehicles sitting in a garage, a vehicle out in the world is never listed
+-- rec_garage only tracks vehicles sitting in a garage, a vehicle out in the world is never listed
 function REC_GARAGE:getVehicles(citizenId, filter)
     filter = filter or {}
 
@@ -65,7 +65,7 @@ function REC_GARAGE:getVehicles(citizenId, filter)
         end
     end
 
-    ---@type REC_Utils.Server.Modules.Garage.Vehicle[]
+    ---@type RecUtils.Server.Modules.Garage.Vehicle[]
     local vehicles = {}
 
     for _, row in ipairs(rec_garage:getVehicles(citizenId, "citizen") or {}) do
@@ -138,7 +138,7 @@ function REC_GARAGE:storeVehicle(playerId, vehicle, garageKey, opts)
     opts = opts or {}
 
     if type(opts.model) ~= "string" or opts.model == "" then
-        print("^1REC_Garage cannot store a vehicle without opts.model^0")
+        print("^1rec_garage cannot store a vehicle without opts.model^0")
         return false
     end
 
@@ -160,7 +160,7 @@ function REC_GARAGE:impoundVehicle(vehicle, opts)
     opts = opts or {}
 
     if type(opts.model) ~= "string" or opts.model == "" then
-        print("^1REC_Garage cannot impound a vehicle without opts.model^0")
+        print("^1rec_garage cannot impound a vehicle without opts.model^0")
         return false
     end
 

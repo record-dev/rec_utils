@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local target = apiShCfg.target
 
@@ -11,7 +11,7 @@ if target ~= medicalTypes.qb then
     return
 end
 
----@type REC_Utils.Client.Modules.Target
+---@type RecUtils.Client.Modules.Target
 ---@diagnostic disable-next-line: missing-fields
 local QB_TARGET = {}
 
@@ -21,7 +21,7 @@ local qb_target = exports["qb-target"]
 ---     Convert the common options to a qb-target parameters table
 ---     qb-target keys the options by label and expects { options = {}, distance = n }
 ---]]
----@param options REC_Utils.Client.Modules.Target.TargetOptionsConfig
+---@param options RecUtils.Client.Modules.Target.TargetOptionsConfig
 ---@return { options: table[], distance: number|nil, }
 local function toParameters(options)
     return {

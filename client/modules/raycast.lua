@@ -1,6 +1,6 @@
 
----@class REC_Utils.Client.Modules.Raycast
----@field result REC_Utils.Client.Modules.Raycast.Result
+---@class RecUtils.Client.Modules.Raycast
+---@field result RecUtils.Client.Modules.Raycast.Result
 ---@field drawBoundingBox boolean
 ---@field isActive boolean
 local Raycast = {}
@@ -170,7 +170,7 @@ function Raycast:toggle(active)
     return true
 end
 
----@return REC_Utils.Client.Modules.Raycast.Result
+---@return RecUtils.Client.Modules.Raycast.Result
 function Raycast:getResult()
     return self.result
 end
@@ -185,7 +185,7 @@ end
 
 return Raycast
 
----@class REC_Utils.Client.Modules.Raycast.Result
+---@class RecUtils.Client.Modules.Raycast.Result
 ---@field hit boolean
 ---@field endCoords vector3
 ---@field normal vector3

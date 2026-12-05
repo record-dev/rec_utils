@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local vehiclekeys = apiShCfg.vehiclekeys
 
@@ -15,7 +15,7 @@ local function qbTrim(value)
     return string.gsub(value, '^%s*(.-)%s*$', '%1')
 end
 
----@type REC_Utils.Server.Modules.VehicleKeys
+---@type RecUtils.Server.Modules.VehicleKeys
 ---@diagnostic disable-next-line: missing-fields
 local QB_VEHICLEKEYS = {}
 

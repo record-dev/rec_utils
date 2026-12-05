@@ -1,6 +1,6 @@
 
----@type REC_Library.Shared.API
-local shApi = require "@REC_Library.shared.sh_api"
+---@type RecLib.Shared.API
+local shApi = require "@rec_lib.shared.sh_api"
 local apiShCfg = shApi.Config
 local inventory = apiShCfg.inventory
 
@@ -11,7 +11,7 @@ if inventory ~= invTypes.custom then
     return
 end
 
----@type REC_Utils.Client.Modules.Inventory
+---@type RecUtils.Client.Modules.Inventory
 ---@diagnostic disable-next-line: missing-fields
 local CUSTOM_INVENTORY = {}
 
@@ -28,6 +28,10 @@ function CUSTOM_INVENTORY:setIsBusy(isBusy)
         return false
     end
 
+    return false
+end
+
+function CUSTOM_INVENTORY:displayMetadata(labels)
     return false
 end
 
